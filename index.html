@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Surprise 🌸</title>
+<meta property="og:title" content="A Little Surprise 🌸">
+<meta property="og:description" content="A small surprise made with care.">
+<meta property="og:image" content="https://kirubasagar13.github.io/Get-Well-Soon-Rugma/thumbnail.png">
+<meta property="og:url" content="https://kirubasagar13.github.io/Get-Well-Soon-Rugma/">
+<meta property="og:type" content="website">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Little Surprise 🌸">
+<meta name="twitter:description" content="A small surprise made with care.">
+<meta name="twitter:image" content="https://kirubasagar13.github.io/Get-Well-Soon-Rugma/thumbnail.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    background:#F5F2EA;
+}
+
+/* =========================
+   PAGE 1
+========================= */
+
+#welcomeScreen{
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:25px;
+}
+
+h1{
+
+    font-family:'Cormorant Garamond', serif;
+
+    color:#75814B;
+
+    font-size:clamp(3rem,8vw,5rem);
+
+    line-height:1.1;
+
+    max-width:900px;
+
+    margin-bottom:25px;
+}
+
+.subtitle{
+
+    font-family:'Poppins',sans-serif;
+
+    color:#444;
+
+    font-size:1.1rem;
+
+    margin-bottom:50px;
+}
+
+.start-btn{
+
+    border:none;
+
+    background:#75814B;
+
+    color:white;
+
+    padding:16px 42px;
+
+    border-radius:999px;
+
+    font-size:1.1rem;
+
+    cursor:pointer;
+
+    font-family:'Poppins';
+
+    transition:.3s;
+}
+
+.start-btn:hover{
+
+    transform:translateY(-2px);
+
+    background:#687442;
+}
+
+/* =========================
+   PAGE 2
+========================= */
+
+#gameScreen{
+
+    display:none;
+
+    width:100%;
+    height:100vh;
+
+    position:relative;
+
+    justify-content:center;
+    align-items:center;
+
+    background:#F5F2EA;
+}
+
+#moveBtn{
+
+    position:absolute;
+
+    border:none;
+
+    background:#75814B;
+
+    color:white;
+
+    padding:16px 30px;
+
+    border-radius:999px;
+
+    font-size:1rem;
+
+    cursor:pointer;
+
+    font-family:'Poppins';
+
+    transition:
+    left .25s ease,
+    top .25s ease,
+    transform .25s ease;
+}
+
+#moveBtn:active{
+
+    transform:scale(.95);
+}
+
+/* =========================
+   LOADING PAGE
+========================= */
+
+#loadingScreen{
+
+    display:none;
+
+    width:100%;
+    height:100vh;
+
+    background:#F5F2EA;
+
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.loader{
+
+    width:50px;
+    height:50px;
+
+    border:4px solid #ddd;
+
+    border-top:4px solid #75814B;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+}
+
+.loading-text{
+
+    margin-top:20px;
+
+    color:#75814B;
+
+    font-family:'Poppins';
+
+    font-size:1rem;
+}
+
+@keyframes spin{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* =========================
+   FINAL PAGE
+========================= */
+
+#finalScreen{
+
+    display:none;
+
+    width:100%;
+    height:100vh;
+
+    position:fixed;
+
+    inset:0;
+
+    background:#F1EEE6;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+}
+
+#finalImage{
+
+    max-width:75%;
+    max-height:85vh;
+
+    width:auto;
+    height:auto;
+
+    object-fit:contain;
+
+    border-radius:24px;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.08);
+
+    animation:fadeIn 1.5s ease;
+}
+
+@media(max-width:768px){
+
+    #finalImage{
+
+        max-width:85%;
+        max-height:80vh;
+    }
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:scale(1.03);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+
+<div id="welcomeScreen">
+
+    <h1>
+        A Little Surprise Awaits You 🌸
+    </h1>
+
+    <p class="subtitle">
+        I made something small to brighten your day.
+    </p>
+
+    <button class="start-btn"
+            onclick="startGame()">
+        Begin ✨
+    </button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div id="gameScreen">
+
+    <button id="moveBtn">
+        Get Well Soon 🌸
+    </button>
+
+</div>
+
+<!-- LOADING -->
+
+<div id="loadingScreen">
+
+    <div class="loader"></div>
+
+    <div class="loading-text">
+        Opening your surprise...
+    </div>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div id="finalScreen">
+
+    <!-- REPLACE WITH YOUR IMAGE -->
+
+    <img
+        id="finalImage"
+        src="Screenshot 2026-06-17 225059.png"
+        alt="Surprise">
+
+</div>
+
+<script>
+
+let attempts = 0;
+
+const btn =
+document.getElementById("moveBtn");
+
+function startGame(){
+
+    document
+    .getElementById("welcomeScreen")
+    .style.display="none";
+
+    document
+    .getElementById("gameScreen")
+    .style.display="flex";
+
+    moveButton();
+}
+
+function moveButton(){
+
+    const maxX =
+    window.innerWidth - 180;
+
+    const maxY =
+    window.innerHeight - 100;
+
+    const x =
+    Math.random() * maxX;
+
+    const y =
+    Math.random() * maxY;
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+btn.addEventListener("click",()=>{
+
+    if(attempts < 5){
+
+        attempts++;
+
+        moveButton();
+
+    }else{
+
+        showLoading();
+    }
+});
+
+function showLoading(){
+
+    document
+    .getElementById("gameScreen")
+    .style.display="none";
+
+    document
+    .getElementById("loadingScreen")
+    .style.display="flex";
+
+    setTimeout(()=>{
+
+    document
+    .getElementById("loadingScreen")
+    .style.display="none";
+
+    document
+    .getElementById("finalScreen")
+    .style.display="flex";
+
+},2000);
+}
+
+window.addEventListener(
+"resize",
+moveButton
+);
+
+</script>
+
+</body>
+</html>
